@@ -1,10 +1,17 @@
 {
   "name": "inkwell-blog",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Responsive static blog with demo login, rich-text editor and photo upload",
+  "type": "module",
+  "description": "Responsive blog with server login, Postgres storage and photo upload, ready for Vercel",
+  "engines": { "node": ">=18" },
   "scripts": {
-    "dev": "npx serve .",
-    "deploy": "npx vercel --prod"
+    "dev": "node dev-server.mjs",
+    "dev:vercel": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
+    "@vercel/blob": "^0.27.0"
   }
 }
