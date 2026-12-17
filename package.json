@@ -1,0 +1,10 @@
+{
+  "name": "inkwell-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Responsive static blog with demo login, rich-text editor and photo upload",
+  "scripts": {
+    "dev": "npx serve .",
+    "deploy": "npx vercel --prod"
+  }
+}

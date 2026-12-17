@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkwell blog</title>
+<meta name="description" content="Inkwell: a responsive blog with rich-text writing and photo upload.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ===== LOGIN ===== -->
+<section id="login" hidden>
+  <div class="lg-art">
+    <a class="logo" href="#" onclick="return false"><i>✎</i>Inkwell</a>
+    <div>
+      <h1>Write it down. Make it beautiful.</h1>
+      <p>A calm place to draft, format and publish stories, with photos, headings, lists and quotes that look right on any screen.</p>
+    </div>
+    <svg viewBox="0 0 520 260" aria-hidden="true">
+      <rect x="40" y="30" width="300" height="210" rx="14" fill="#fff" transform="rotate(-4 190 135)"/>
+      <g transform="rotate(-4 190 135)"><rect x="66" y="56" width="170" height="16" rx="4" fill="#0f4c4a"/><rect x="66" y="88" width="240" height="8" rx="4" fill="#c7d8d6"/><rect x="66" y="106" width="220" height="8" rx="4" fill="#c7d8d6"/><rect x="66" y="124" width="232" height="8" rx="4" fill="#c7d8d6"/><rect x="66" y="150" width="110" height="64" rx="6" fill="#e4472b" opacity=".9"/><rect x="190" y="152" width="110" height="8" rx="4" fill="#c7d8d6"/><rect x="190" y="170" width="96" height="8" rx="4" fill="#c7d8d6"/><rect x="190" y="188" width="104" height="8" rx="4" fill="#c7d8d6"/></g>
+      <rect x="300" y="60" width="180" height="170" rx="14" fill="#16605d"/><rect x="320" y="84" width="90" height="12" rx="4" fill="#7fd1c9"/><rect x="320" y="108" width="140" height="7" rx="3" fill="#2f7c78"/><rect x="320" y="124" width="124" height="7" rx="3" fill="#2f7c78"/><rect x="320" y="150" width="140" height="56" rx="6" fill="#2f7c78"/><circle cx="350" cy="172" r="9" fill="#f6c453"/><path d="M326 204l30-26 22 18 18-12 34 20z" fill="#7fd1c9"/>
+      <path d="M430 20l40 40-120 120-46 8 8-46z" fill="#e4472b"/><path d="M304 188l8-46 38 38z" fill="#ffd9cf"/>
+    </svg>
+  </div>
+  <div class="lg-form">
+    <form id="loginForm" novalidate>
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in to write and manage your posts.</p>
+      <div class="field"><label for="lgUser">Login ID</label><input class="inp" id="lgUser" autocomplete="username" required placeholder="Enter your login ID"></div>
+      <div class="field"><label for="lgPass">Password</label><div class="pw"><input class="inp" id="lgPass" type="password" autocomplete="current-password" required placeholder="Enter your password"><button type="button" id="pwToggle">Show</button></div></div>
+      <div class="err" id="lgErr" role="alert"></div>
+      <button class="btn pri" style="width:100%" type="submit">Sign in</button>
+      <div class="hint">Demo account: login ID <code>Demo@123</code>, password <code>Demo@123</code></div>
+    </form>
+  </div>
+</section>
+
+<!-- ===== HEADER ===== -->
+<header id="top" hidden>
+  <div class="wrap">
+    <a class="logo" href="#" id="goHome"><i>✎</i>Inkwell</a>
+    <nav>
+      <button class="btn ghost" id="navHome"><span class="lbl">Home</span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"></svg></button>
+      <button class="btn pri" id="navWrite"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Write</span></button>
+      <span class="ava" title="Demo@123">D</span>
+      <button class="btn ghost" id="navOut" title="Log out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 17l5-5-5-5M20 12H9M12 21H5a2 2 0 01-2-2V5a2 2 0 012-2h7"/></svg><span class="lbl">Log out</span></button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HOME ===== -->
+<main id="home" hidden>
+  <section class="hero"><div class="wrap">
+    <div>
+      <h1>Stories, notes and ideas worth keeping.</h1>
+      <p>Read the latest posts or start a new one. Every post supports headings, lists, quotes, code and photos.</p>
+      <button class="btn pri" id="heroWrite">Start writing</button>
+    </div>
+    <div id="featured"></div>
+  </div></section>
+  <div class="wrap">
+    <div class="bar">
+      <h2>All posts</h2>
+      <div class="tools">
+        <div class="tabs" role="tablist"><button role="tab" data-tab="published" aria-selected="true">Published</button><button role="tab" data-tab="draft" aria-selected="false">Drafts</button></div>
+        <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input class="inp" id="q" type="search" placeholder="Search posts" aria-label="Search posts"></div>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <p class="note">The two starting posts are samples. Edit or delete them anytime.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<!-- ===== POST VIEW ===== -->
+<main id="post" hidden></main>
+
+<!-- ===== EDITOR ===== -->
+<main id="editor" hidden><div class="wrap">
+  <div class="ed-head"><h2 id="edLabel">New post</h2><span class="meta" id="edStatus">Not saved yet</span></div>
+  <div id="edForm">
+    <input type="file" id="coverFile" accept="image/*" hidden>
+    <input type="file" id="inlineFile" accept="image/*" hidden>
+    <div id="coverBox"></div>
+    <textarea class="tt" id="edTitle" rows="1" placeholder="Post title" aria-label="Post title"></textarea>
+    <textarea class="ex" id="edExcerpt" rows="1" placeholder="A one-line summary (optional)" aria-label="Summary"></textarea>
+    <div class="row2">
+      <div><label for="edCat">Category</label><input class="inp" id="edCat" list="catList" placeholder="e.g. Travel, Writing, Tech"><datalist id="catList"></datalist></div>
+      <div><label for="edAuthor">Author name</label><input class="inp" id="edAuthor" placeholder="Your name"></div>
+    </div>
+    <div class="tb" id="tb" role="toolbar" aria-label="Formatting">
+      <select id="blk" aria-label="Text style"><option value="p">Paragraph</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option><option value="h4">Heading 4</option><option value="blockquote">Quote</option><option value="pre">Code block</option></select>
+      <span class="sep"></span>
+      <button data-c="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+      <button data-c="italic" title="Italic (Ctrl+I)"><i style="font-family:Georgia,serif">I</i></button>
+      <button data-c="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+      <button data-c="strikeThrough" title="Strikethrough"><s>S</s></button>
+      <button data-c="code" title="Inline code"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></button>
+      <span class="sep"></span>
+      <button data-c="insertUnorderedList" title="Bulleted list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1.3" fill="currentColor"/><circle cx="4" cy="12" r="1.3" fill="currentColor"/><circle cx="4" cy="18" r="1.3" fill="currentColor"/></svg></button>
+      <button data-c="insertOrderedList" title="Numbered list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 6h11M10 12h11M10 18h11"/><text x="1" y="9" font-size="8" fill="currentColor" stroke="none" font-weight="700">1</text><text x="1" y="21" font-size="8" fill="currentColor" stroke="none" font-weight="700">2</text></svg></button>
+      <span class="sep"></span>
+      <button data-c="justifyLeft" title="Align left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h12M3 18h16"/></svg></button>
+      <button data-c="justifyCenter" title="Align centre"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M6 12h12M4 18h16"/></svg></button>
+      <button data-c="justifyRight" title="Align right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M9 12h12M5 18h16"/></svg></button>
+      <span class="sep"></span>
+      <button data-c="link" title="Insert link (Ctrl+K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg></button>
+      <button data-c="image" title="Upload photo into post"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></button>
+      <button data-c="insertHorizontalRule" title="Divider"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12h18"/></svg></button>
+      <button data-c="removeFormat" title="Clear formatting"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 4h13M12 4l-4 16M4 20l16-16" /></svg></button>
+      <span class="sep"></span>
+      <button data-c="undo" title="Undo (Ctrl+Z)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/></svg></button>
+      <button data-c="redo" title="Redo (Ctrl+Y)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 000 10h3"/></svg></button>
+    </div>
+    <div class="ed prose" id="ed" contenteditable="true" data-ph="Tell your story… Use the toolbar to add headings, lists, quotes and photos." spellcheck="true"></div>
+    <div class="ed-foot"><span id="wc">0 words · 1 min read</span><span>Tip: drag a photo straight into the text, or paste one.</span></div>
+  </div>
+  <div id="pv" hidden></div>
+</div>
+<div class="ed-actions"><div class="wrap">
+  <button class="btn ghost grow" id="edCancel">Cancel</button>
+  <button class="btn" id="edPreview">Preview</button>
+  <button class="btn" id="edDraft">Save draft</button>
+  <button class="btn pri" id="edPublish">Publish</button>
+</div></div>
+</main>
+
+<!-- ===== MODAL + TOAST ===== -->
+<div class="modal" id="modal" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <h3 id="mTitle"></h3><p id="mText"></p>
+  <div id="mField" hidden><label for="mUrl">Link address</label><input class="inp" id="mUrl" placeholder="https://example.com"><label for="mLabel" style="margin-top:12px">Text to show (optional)</label><input class="inp" id="mLabel"></div>
+  <div class="acts"><button class="btn" id="mNo">Cancel</button><button class="btn pri" id="mYes">OK</button></div>
+</div></div>
+<div id="toast" role="status"></div>
+<footer id="foot" hidden><div class="wrap">Inkwell · posts are saved in this browser only.</div></footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
